@@ -1,0 +1,6 @@
+[submodule "lib/SingleStepTestsSM83"]
+	path = lib/SingleStepTestsSM83
+	url = https://github.com/SingleStepTests/sm83.git
+[submodule "lib/SM83TraceFiles"]
+	path = lib/SM83TraceFiles
+	url = https://github.com/adtennant/GameboyCPUTests.git

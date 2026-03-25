@@ -3,7 +3,7 @@
 namespace simpsys {
 
 template <TUnsignedIntegralType TAddress, TUnsignedIntegralType TWord>
-inline void Bus<TAddress, TWord>::Attach(AddressRange range, std::unique_ptr<IDevice<TAddress>> device)
+inline void Bus<TAddress, TWord>::Attach(AddressRange range, std::shared_ptr<IDevice<TAddress>> device)
 {
     for (const auto& region : m_AttachedDevices) {
         if (region.range.contains(range.start) || region.range.contains(range.end)) {

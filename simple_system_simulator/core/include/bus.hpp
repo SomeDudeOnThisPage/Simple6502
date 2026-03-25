@@ -27,14 +27,14 @@ public:
         }
     };
 
-    void Attach(AddressRange range, std::unique_ptr<IDevice<TAddress>> device);
+    void Attach(AddressRange range, std::shared_ptr<IDevice<TAddress>> device);
     void Write(const TAddress address, const TWord word);
     TWord Read(const TAddress address);
 
 private:
     struct AddressedRegion {
         AddressRange range;
-        std::unique_ptr<IDevice<TAddress>> device;
+        std::shared_ptr<IDevice<TAddress>> device;
     };
 
     std::vector<AddressedRegion> m_AttachedDevices;
@@ -45,4 +45,4 @@ private:
 
 }
 
-#include <bus.inl>
+#include "bus.inl"
