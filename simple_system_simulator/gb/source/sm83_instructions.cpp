@@ -497,20 +497,194 @@ void dec_hl(SM83& sm83, SM83::RegisterFile& reg) {
     sm83.FetchCycle(reg.pc++);
 }
 
+/**
+ * Performs a bitwise AND operation between the 8-bit A register and the 8-bit register r, and stores the result back into the A register.
+ * Cycles: 1
+ * Bytes: 1
+ * Flags: Z, N = 0, H = 1, C = 0
+ */
+void and_r8(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a &= sm83.Register8(reg.ir & 0x03);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, true);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise AND operation between the 8-bit A register and data from the absolute address specified by the 16-bit register HL, and stores the result back into the A register.
+ * Cycles: 2
+ * Bytes: 1
+ * Flags: Z, N = 0, H = 1, C = 0
+ */
+void and_hl(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a &= sm83.BusRead(reg.hl);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, true);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise AND operation between the 8-bit A register and immediate data n, and stores the result back into the A register.
+ * Cycles: 2
+ * Bytes: 2
+ * Flags: Z, N = 0, H = 1, C = 0
+ */
+void and_n8(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a &= sm83.BusRead(reg.pc++);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, true);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise OR operation between the 8-bit A register and the 8-bit register r, and stores the result back into the A register.
+ * Cycles: 1
+ * Bytes: 1
+ * Flags: Z, N = 0, H = 0, C = 0
+ */
+void or_r8(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a |= sm83.Register8(reg.ir & 0x03);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise OR operation between the 8-bit A register and data from the absolute address specified by the 16-bit register HL, and stores the result back into the A register.
+ * Cycles: 2
+ * Bytes: 1
+ * Flags: Z, N = 0, H = 0, C = 0
+ */
+void or_hl(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a |= sm83.BusRead(reg.hl);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise OR operation between the 8-bit A register and immediate data n, and stores the result back into the A register.
+ * Cycles: 2
+ * Bytes: 2
+ * Flags: Z, N = 0, H = 0, C = 0
+ */
+void or_n8(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a |= sm83.BusRead(reg.pc++);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise XOR operation between the 8-bit A register and the 8-bit register r, and stores the result back into the A register.
+ * Cycles: 1
+ * Bytes: 1
+ * Flags: Z, N = 0, H = 0, C = 0
+ */
+void xor_r8(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a ^= sm83.Register8(reg.ir & 0x03);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise XOR operation between the 8-bit A register and data from the absolute address specified by the 16-bit register HL, and stores the result back into the A register.
+ * Cycles: 2
+ * Bytes: 1
+ * Flags: Z, N = 0, H = 0, C = 0
+ */
+void xor_hl(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a ^= sm83.BusRead(reg.hl);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+/**
+ * Performs a bitwise XOR operation between the 8-bit A register and immediate data n, and stores the result back into the A register.
+ * Cycles: 2
+ * Bytes: 2
+ * Flags: Z, N = 0, H = 0, C = 0
+ */
+void xor_n8(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a ^= sm83.BusRead(reg.pc++);
+    flag(reg, SM83::FlagZ, reg.a == 0);
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, false);
+
+    sm83.FetchCycle(reg.pc++);
+}
+
+void ccf(SM83& sm83, SM83::RegisterFile& reg) {
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, (reg.f & SM83::FlagC == 0));
+    sm83.FetchCycle(reg.pc++);
+}
+
+void scf(SM83& sm83, SM83::RegisterFile& reg) {
+    flag(reg, SM83::FlagN, false);
+    flag(reg, SM83::FlagH, false);
+    flag(reg, SM83::FlagC, true);
+    sm83.FetchCycle(reg.pc++);
+}
+
+// TODO
+void daa(SM83& sm83, SM83::RegisterFile& reg) {
+    // noo its the same shii as with the 6502 :(
+    nop(sm83, reg);
+}
+
+void cpl(SM83& sm83, SM83::RegisterFile& reg) {
+    reg.a = ~reg.a;
+    flag(reg, SM83::FlagN, true);
+    flag(reg, SM83::FlagH, true);
+    sm83.FetchCycle(reg.pc++);
+}
+
+//
+// 16-bit Arithmethic Instructions.
+//
+
 constexpr inline void get_arithmetic_instructions(InstructionTable& table) {
 }
 
 //
 // "Other" Instructions
 //
-#define Q_UNUSED(x) (void)x;
 void nop(SM83& sm83, SM83::RegisterFile& reg) {
-    Q_UNUSED(sm83);
-    Q_UNUSED(reg);
+    sm83.FetchCycle(reg.pc++);
 }
 
 constexpr InstructionTable::InstructionTable() : instructions() {
     get_ld_instructions(*this);
+    get_arithmetic_instructions(*this);
 }
 
 }  // namespace gb::instructions
